@@ -19,8 +19,8 @@ erDiagram
     USER {
         bigint id PK
         string name
-        string email
-        string password
+        string email UK
+        string password_hash
     }
 
     ACCOUNT {
@@ -28,6 +28,8 @@ erDiagram
         bigint user_id FK
         string account_name
         decimal balance
+        string account_type
+        datetime created_at
     }
 
     CATEGORY {
@@ -35,6 +37,7 @@ erDiagram
         bigint user_id FK
         string name
         string type
+        datetime created_at
     }
 
     TRANSACTION {
@@ -47,6 +50,7 @@ erDiagram
         date transaction_date
         string note
         string payment_method
+        datetime created_at
     }
 
     BUDGET {
@@ -54,7 +58,9 @@ erDiagram
         bigint user_id FK
         bigint category_id FK
         decimal monthly_limit
-        string month
+        date start_date
+        date end_date
+        datetime created_at
     }
 
     RECURRING_RULE {
@@ -65,5 +71,7 @@ erDiagram
         decimal amount
         string frequency
         date next_due_date
+        boolean active
+        datetime created_at
     }
 ```
